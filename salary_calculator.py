@@ -106,7 +106,7 @@ class SalaryCalculator:
     def calculate_employment_insurance(self):
         """고용보험 계산"""
         taxable = self.calculate_taxable_salary()
-        return int(taxable * self.EMPLOYMENT_INSURANCE_RATE)
+        return round(taxable * self.EMPLOYMENT_INSURANCE_RATE)
 
     def calculate_income_tax(self):
         """소득세 간이세액 계산 (간단한 근사치)"""

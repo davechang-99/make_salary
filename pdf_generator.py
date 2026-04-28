@@ -55,7 +55,7 @@ def create_salary_pdf(employee_data, calculator_details, output_dir="salary_stat
         year, month = payment_month.split('-')
         pay_date = f"{year}년 {int(month):02d}월"
         year_month = f"{year}년 {int(month):02d}월 25일"
-    except:
+    except (ValueError, AttributeError):
         # 형식이 다를 경우 현재 날짜 사용
         pay_date = datetime.now().strftime("%Y년 %m월")
         year_month = datetime.now().strftime("%Y년 %m월 25일")

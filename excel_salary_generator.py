@@ -285,7 +285,7 @@ def create_summary_excel(excel_file, output_file="급여명세서_요약.xlsx"):
                 try:
                     if len(str(cell.value)) > max_length:
                         max_length = len(str(cell.value))
-                except:
+                except (TypeError, ValueError):
                     pass
             adjusted_width = min(max_length + 2, 20)
             worksheet.column_dimensions[column_letter].width = adjusted_width

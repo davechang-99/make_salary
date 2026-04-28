@@ -72,7 +72,7 @@ class SalaryCalculator:
                 age -= 1
 
             return age
-        except:
+        except (ValueError, IndexError):
             return 0
 
     def calculate_taxable_salary(self):
